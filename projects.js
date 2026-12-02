@@ -124,7 +124,77 @@ window.PORTFOLIO_PROJECTS = [
         "caption": "Testing body stabilization in the standing position. IMU roll and pitch feedback drives corrective leg movements as I tilt the robot’s body."
       }
     ],
-    "videoHeading": "Standing stabilization"
+    "videoHeading": "Standing stabilization",
+    "mediaGroups": [
+      {
+        "title": "Robot build",
+        "description": "The physical robot, showing its 3D-printed structure, servos and onboard electronics.",
+        "photos": [
+          {
+            "src": "media/quadruped/quadruped-build-photo.jpg",
+            "caption": "Physical 12-DOF quadruped build, showing the 3D-printed structure, servo wiring and onboard battery alongside the laptop control and serial-monitor setup."
+          }
+        ]
+      },
+      {
+        "title": "First prototype & RViz",
+        "description": "An early version of the robot running alongside the RViz visualization.",
+        "videos": [
+          {
+            "src": "media/quadruped/first-prototype-rviz.mp4",
+            "poster": "media/quadruped/first-prototype-rviz-poster.jpg",
+            "title": "First prototype with RViz",
+            "caption": "First prototype running with RViz visualization, showing the physical robot alongside its ROS 2 model on the laptop."
+          }
+        ],
+        "videoHeading": "First prototype running with RViz visualization"
+      },
+      {
+        "title": "Body assembly & wiring",
+        "description": "Assembling the current body and preparing and soldering the power-distribution wiring.",
+        "photos": [
+          {
+            "src": "media/quadruped/current-body-assembly.jpg",
+            "caption": "Assembling the current body version, with the 3D-printed chassis, servo-mounted leg parts and power-distribution wiring laid out on the workbench."
+          },
+          {
+            "src": "media/quadruped/wiring-soldering.jpg",
+            "caption": "Preparing and soldering the robot’s wiring, with branched wire connections and ring terminals laid out before installation."
+          },
+          {
+            "src": "media/quadruped/power-wiring-assembly.jpg",
+            "caption": "Building the power-distribution wiring around the positive bus bar, main switch and inline fuse, with insulated connections prepared for installation in the robot."
+          }
+        ]
+      },
+      {
+        "title": "Standing IMU stabilization",
+        "description": "Testing roll and pitch corrections while the robot stands.",
+        "videos": [
+          {
+            "src": "media/quadruped/standing-imu-stabilization.mp4",
+            "poster": "media/quadruped/standing-imu-stabilization-poster.jpg",
+            "title": "Standing IMU stabilization",
+            "caption": "Testing body stabilization in the standing position. IMU roll and pitch feedback drives corrective leg movements as I tilt the robot’s body."
+          }
+        ],
+        "videoHeading": "Standing stabilization"
+      },
+      {
+        "title": "CAD & electrical schematic",
+        "description": "Mechanical assembly and power-and-control connections.",
+        "photos": [
+          {
+            "src": "https://raw.githubusercontent.com/ethanvoellmicke/quadruped-robot/main/QR-RobotCAD.png",
+            "caption": "SOLIDWORKS assembly"
+          },
+          {
+            "src": "assets/quadruped-wiring.svg?v=visio-20261022",
+            "caption": "Power distribution and control wiring"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "robotic-arm",
