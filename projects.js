@@ -745,96 +745,117 @@ window.PORTFOLIO_PROJECTS = [
     ]
   },
   {
-    "id": "robotic-car",
+    "id": "inverted-pendulum",
     "number": "06",
-    "title": "Autonomous Robotic Car",
-    "category": "Mobile robotics / autonomous driving",
+    "title": "Inverted Pendulum",
+    "category": "Feedback Control final project / embedded systems",
     "filters": [
-      "vehicles",
+      "robotics",
       "embedded"
     ],
-    "summary": "An Arduino-based mobile robot combining onboard sensing, motor control and autonomous driving behavior.",
-    "description": "A compact autonomous robotic car built for a mechatronics class, integrating a wheeled chassis, Arduino control electronics and a front-mounted ultrasonic range sensor.",
+    "summary": "An independently completed Feedback Control final project: balancing an inverted pendulum with sensor feedback and a BLDC motor.",
+    "description": "My independently completed Feedback Control final project, implementing and tuning a four-state feedback controller on a physical Arduino-based inverted pendulum.",
     "tags": [
-      "Arduino",
-      "Autonomous driving",
-      "Ultrasonic sensing",
-      "Motor control",
-      "Hardware integration"
+      "Feedback control",
+      "State feedback",
+      "Arduino / C++",
+      "SimpleFOC",
+      "BLDC motor",
+      "Sensor calibration"
     ],
-    "image": "media/robotic-car/car-cover.svg",
+    "image": "media/inverted-pendulum/inverted-pendulum-poster.jpg",
+    "imageCaption": "The physical inverted pendulum balancing setup during testing.",
     "repo": null,
     "video": null,
     "photos": [],
-    "meta": "Arduino · Ultrasonic sensing · Mobile robotics",
-    "art": "car",
-    "overview": "I built this compact robotic car to connect embedded control with real-world motion. The platform brings together a two-wheel drive chassis, onboard battery power, Arduino electronics and a front-mounted ultrasonic range sensor. The sensor provides a way to measure the distance to objects ahead, while the controller translates programmed driving decisions into motor commands. The driving demonstration shows the assembled vehicle moving across a classroom floor and changing heading. This project brought sensing, wiring, power and actuation together in one working mobile system.",
+    "meta": "Individual final project · Four-state feedback · Arduino",
+    "overviewHeading": "Feedback Control final project",
+    "overview": "For my Feedback Control final project, I independently integrated and tuned a motor-driven inverted pendulum to balance near its unstable upright position. I used an Arduino Uno, a SimpleFOC motor driver and two angle sensors to close the feedback loop. My work included calibrating the sensors, implementing the balancing logic, adjusting the control gains and testing the hardware. The controller combines pendulum angle and angular velocity with motor position and velocity feedback, so I could investigate both the balancing response and the motion of the motor itself.",
+    "contributionHeading": "My work",
     "contributions": [
-      "Assembled the mobile chassis and integrated its drive hardware, onboard electronics and battery power.",
-      "Wired an Arduino-based control system with a front-mounted ultrasonic range sensor.",
-      "Programmed and tested vehicle motion on the completed hardware.",
-      "Documented the assembled system and a working floor-driving demonstration."
+      "Independently completed the final project, including hardware integration, sensor calibration, controller implementation and physical testing.",
+      "Implemented a four-state feedback law using pendulum angle, estimated pendulum angular velocity, motor position error and motor velocity.",
+      "Added filtered velocity estimates, motor-position and output deadbands, and a quiet-hold condition near upright.",
+      "Built a serial interface to adjust all four gains and the voltage limit while disarmed, capture the motor center, and inspect live telemetry.",
+      "Tested and tuned the physical response while troubleshooting sensor wiring, feedback direction and motor behavior."
     ],
     "specs": [
       [
-        "Platform",
-        "Two-wheel drive mobile robot"
+        "Project",
+        "Individual Feedback Control final"
       ],
       [
         "Controller",
-        "Arduino"
+        "Arduino Uno / C++"
       ],
       [
-        "Visible sensor",
-        "Front-mounted ultrasonic range sensor"
+        "Motor control",
+        "7-pole-pair BLDC · SimpleFOC"
       ],
       [
-        "Power",
-        "Onboard battery"
+        "Motor feedback",
+        "AS5600 magnetic encoder · I²C"
       ],
       [
-        "Demonstration",
-        "Floor driving and heading changes"
+        "Pendulum feedback",
+        "Analog angle sensor · A0"
       ],
       [
-        "Available documentation",
-        "Build photograph · driving video"
+        "Feedback law",
+        "Pendulum angle/rate + motor position/rate"
+      ],
+      [
+        "Control update",
+        "2 ms minimum interval in the sketch"
+      ],
+      [
+        "Tuning interface",
+        "Serial Monitor · 115200 baud"
       ]
     ],
+    "processHeading": "How the feedback loop works",
     "process": [
       [
-        "Sense the surroundings",
-        "The front ultrasonic sensor emits an acoustic pulse and measures the returning echo. Echo travel time can be converted into an estimate of the distance to an object ahead."
+        "Calibrate and measure",
+        "Convert the pendulum sensor’s 10-bit ADC reading to an angle relative to upright. Read motor angle and velocity through the AS5600 encoder and SimpleFOC."
       ],
       [
-        "Make a driving decision",
-        "The Arduino runs the vehicle’s programmed behavior and issues motion commands. The exact decision rules and distance thresholds are no longer available in the original source files."
+        "Estimate motion",
+        "Estimate pendulum angular velocity from the change in angle over elapsed time, handling angle wraparound. Low-pass filters smooth the pendulum and motor velocity signals."
       ],
       [
-        "Control wheel motion",
-        "Motor commands produce forward motion and changes of heading. On a two-wheel drive platform, differing left and right wheel motion allows the vehicle to turn."
+        "Calculate four-state feedback",
+        "Combine the four feedback terms: Kp × pendulum angle, Kd × pendulum angular velocity, motor-position gain × center error, and motor-velocity gain × motor speed."
       ],
       [
-        "Test the integrated vehicle",
-        "The recorded floor test shows the powered vehicle driving and changing direction, documenting the mechanical, electrical and control system operating together."
+        "Command the motor",
+        "Apply deadbands and a near-upright quiet-hold condition, then clamp the voltage command. SimpleFOC runs field-oriented motor control using voltage-based torque commands."
+      ],
+      [
+        "Arm, test and tune",
+        "Start disarmed and arm only within 10° of upright with a nonzero gain. The controller disarms beyond 20°. Use serial commands to stop, adjust gains while disarmed and inspect telemetry."
       ]
     ],
-    "next": "Integrating the complete vehicle made the relationship between sensing, embedded decisions and physical motion tangible. The retained build photo and driving video preserve the working result.",
-    "technicalNote": "The original source code is no longer available. The photograph and video document the hardware and vehicle motion; the sensor explanation describes the operating principle of the visible ultrasonic hardware. Specific obstacle-avoidance logic, thresholds, feedback algorithms and autonomous navigation performance cannot be reconstructed from the footage alone.",
-    "imageCaption": "Autonomous robotic car with a two-wheel drive chassis, Arduino electronics and a front-mounted ultrasonic range sensor.",
+    "technicalHeading": "Feedback and tuning",
+    "technicalNote": "The sketch implements tunable four-state feedback rather than fixed balancing gains. Pendulum-angle feedback supplies the restoring response, and angular-velocity feedback shapes damping; the motor-position and motor-velocity terms let me adjust how the base moves. I used serial commands and telemetry to compare the physical response while changing the gains. The sketch also includes filtered velocity estimates, output limiting, deadbands and an upright-angle check before arming.",
+    "videoHeading": "Balancing demonstration",
     "videos": [
       {
-        "src": "media/robotic-car/driving-demo.mp4",
-        "poster": "media/robotic-car/driving-poster.jpg",
-        "title": "Driving test",
-        "caption": "The completed robotic car driving across a classroom floor and changing heading during a hardware demonstration."
+        "src": "media/inverted-pendulum/inverted-pendulum-demo.mp4",
+        "poster": "media/inverted-pendulum/inverted-pendulum-poster.jpg",
+        "title": "Inverted pendulum balancing",
+        "caption": "The physical pendulum balancing near its upright position during a controller test."
       }
     ],
-    "overviewHeading": "From sensor input to vehicle motion",
-    "contributionHeading": "What I built",
-    "nextHeading": "Project takeaway",
-    "mediaHeading": "Hardware & driving demonstration",
-    "mediaIntro": "The build photo shows the chassis, control electronics and front ultrasonic sensor. The video records the completed car driving across the floor and changing heading. Select the photo to inspect the hardware."
+    "mediaHeading": "Physical balancing setup",
+    "mediaIntro": "The video shows the inverted pendulum in operation, with the Arduino development environment visible behind the hardware.",
+    "mediaTabLabel": "Demo & hardware",
+    "resources": [
+      {
+        "label": "Arduino balancing sketch (.ino)",
+        "url": "https://github.com/ethanvoellmicke/ethanvoellmicke.github.io/blob/main/code/inverted-pendulum/InvertedPendulumBalancing/InvertedPendulumBalancing.ino"
+      }
+    ]
   },
   {
     "id": "microneedle-actuator",
@@ -947,117 +968,96 @@ window.PORTFOLIO_PROJECTS = [
     "mediaTabLabel": "Design gallery"
   },
   {
-    "id": "inverted-pendulum",
+    "id": "robotic-car",
     "number": "08",
-    "title": "Inverted Pendulum",
-    "category": "Feedback Control final project / embedded systems",
+    "title": "Autonomous Robotic Car",
+    "category": "Mobile robotics / autonomous driving",
     "filters": [
-      "robotics",
+      "vehicles",
       "embedded"
     ],
-    "summary": "An independently completed Feedback Control final project: balancing an inverted pendulum with sensor feedback and a BLDC motor.",
-    "description": "My independently completed Feedback Control final project, implementing and tuning a four-state feedback controller on a physical Arduino-based inverted pendulum.",
+    "summary": "An Arduino-based mobile robot combining onboard sensing, motor control and autonomous driving behavior.",
+    "description": "A compact autonomous robotic car built for a mechatronics class, integrating a wheeled chassis, Arduino control electronics and a front-mounted ultrasonic range sensor.",
     "tags": [
-      "Feedback control",
-      "State feedback",
-      "Arduino / C++",
-      "SimpleFOC",
-      "BLDC motor",
-      "Sensor calibration"
+      "Arduino",
+      "Autonomous driving",
+      "Ultrasonic sensing",
+      "Motor control",
+      "Hardware integration"
     ],
-    "image": "media/inverted-pendulum/inverted-pendulum-poster.jpg",
-    "imageCaption": "The physical inverted pendulum balancing setup during testing.",
+    "image": "media/robotic-car/car-cover.svg",
     "repo": null,
     "video": null,
     "photos": [],
-    "meta": "Individual final project · Four-state feedback · Arduino",
-    "overviewHeading": "Feedback Control final project",
-    "overview": "For my Feedback Control final project, I independently integrated and tuned a motor-driven inverted pendulum to balance near its unstable upright position. I used an Arduino Uno, a SimpleFOC motor driver and two angle sensors to close the feedback loop. My work included calibrating the sensors, implementing the balancing logic, adjusting the control gains and testing the hardware. The controller combines pendulum angle and angular velocity with motor position and velocity feedback, so I could investigate both the balancing response and the motion of the motor itself.",
-    "contributionHeading": "My work",
+    "meta": "Arduino · Ultrasonic sensing · Mobile robotics",
+    "art": "car",
+    "overview": "I built this compact robotic car to connect embedded control with real-world motion. The platform brings together a two-wheel drive chassis, onboard battery power, Arduino electronics and a front-mounted ultrasonic range sensor. The sensor provides a way to measure the distance to objects ahead, while the controller translates programmed driving decisions into motor commands. The driving demonstration shows the assembled vehicle moving across a classroom floor and changing heading. This project brought sensing, wiring, power and actuation together in one working mobile system.",
     "contributions": [
-      "Independently completed the final project, including hardware integration, sensor calibration, controller implementation and physical testing.",
-      "Implemented a four-state feedback law using pendulum angle, estimated pendulum angular velocity, motor position error and motor velocity.",
-      "Added filtered velocity estimates, motor-position and output deadbands, and a quiet-hold condition near upright.",
-      "Built a serial interface to adjust all four gains and the voltage limit while disarmed, capture the motor center, and inspect live telemetry.",
-      "Tested and tuned the physical response while troubleshooting sensor wiring, feedback direction and motor behavior."
+      "Assembled the mobile chassis and integrated its drive hardware, onboard electronics and battery power.",
+      "Wired an Arduino-based control system with a front-mounted ultrasonic range sensor.",
+      "Programmed and tested vehicle motion on the completed hardware.",
+      "Documented the assembled system and a working floor-driving demonstration."
     ],
     "specs": [
       [
-        "Project",
-        "Individual Feedback Control final"
+        "Platform",
+        "Two-wheel drive mobile robot"
       ],
       [
         "Controller",
-        "Arduino Uno / C++"
+        "Arduino"
       ],
       [
-        "Motor control",
-        "7-pole-pair BLDC · SimpleFOC"
+        "Visible sensor",
+        "Front-mounted ultrasonic range sensor"
       ],
       [
-        "Motor feedback",
-        "AS5600 magnetic encoder · I²C"
+        "Power",
+        "Onboard battery"
       ],
       [
-        "Pendulum feedback",
-        "Analog angle sensor · A0"
+        "Demonstration",
+        "Floor driving and heading changes"
       ],
       [
-        "Feedback law",
-        "Pendulum angle/rate + motor position/rate"
-      ],
-      [
-        "Control update",
-        "2 ms minimum interval in the sketch"
-      ],
-      [
-        "Tuning interface",
-        "Serial Monitor · 115200 baud"
+        "Available documentation",
+        "Build photograph · driving video"
       ]
     ],
-    "processHeading": "How the feedback loop works",
     "process": [
       [
-        "Calibrate and measure",
-        "Convert the pendulum sensor’s 10-bit ADC reading to an angle relative to upright. Read motor angle and velocity through the AS5600 encoder and SimpleFOC."
+        "Sense the surroundings",
+        "The front ultrasonic sensor emits an acoustic pulse and measures the returning echo. Echo travel time can be converted into an estimate of the distance to an object ahead."
       ],
       [
-        "Estimate motion",
-        "Estimate pendulum angular velocity from the change in angle over elapsed time, handling angle wraparound. Low-pass filters smooth the pendulum and motor velocity signals."
+        "Make a driving decision",
+        "The Arduino runs the vehicle’s programmed behavior and issues motion commands. The exact decision rules and distance thresholds are no longer available in the original source files."
       ],
       [
-        "Calculate four-state feedback",
-        "Combine the four feedback terms: Kp × pendulum angle, Kd × pendulum angular velocity, motor-position gain × center error, and motor-velocity gain × motor speed."
+        "Control wheel motion",
+        "Motor commands produce forward motion and changes of heading. On a two-wheel drive platform, differing left and right wheel motion allows the vehicle to turn."
       ],
       [
-        "Command the motor",
-        "Apply deadbands and a near-upright quiet-hold condition, then clamp the voltage command. SimpleFOC runs field-oriented motor control using voltage-based torque commands."
-      ],
-      [
-        "Arm, test and tune",
-        "Start disarmed and arm only within 10° of upright with a nonzero gain. The controller disarms beyond 20°. Use serial commands to stop, adjust gains while disarmed and inspect telemetry."
+        "Test the integrated vehicle",
+        "The recorded floor test shows the powered vehicle driving and changing direction, documenting the mechanical, electrical and control system operating together."
       ]
     ],
-    "technicalHeading": "Feedback and tuning",
-    "technicalNote": "The sketch implements tunable four-state feedback rather than fixed balancing gains. Pendulum-angle feedback supplies the restoring response, and angular-velocity feedback shapes damping; the motor-position and motor-velocity terms let me adjust how the base moves. I used serial commands and telemetry to compare the physical response while changing the gains. The sketch also includes filtered velocity estimates, output limiting, deadbands and an upright-angle check before arming.",
-    "videoHeading": "Balancing demonstration",
+    "next": "Integrating the complete vehicle made the relationship between sensing, embedded decisions and physical motion tangible. The retained build photo and driving video preserve the working result.",
+    "technicalNote": "The original source code is no longer available. The photograph and video document the hardware and vehicle motion; the sensor explanation describes the operating principle of the visible ultrasonic hardware. Specific obstacle-avoidance logic, thresholds, feedback algorithms and autonomous navigation performance cannot be reconstructed from the footage alone.",
+    "imageCaption": "Autonomous robotic car with a two-wheel drive chassis, Arduino electronics and a front-mounted ultrasonic range sensor.",
     "videos": [
       {
-        "src": "media/inverted-pendulum/inverted-pendulum-demo.mp4",
-        "poster": "media/inverted-pendulum/inverted-pendulum-poster.jpg",
-        "title": "Inverted pendulum balancing",
-        "caption": "The physical pendulum balancing near its upright position during a controller test."
+        "src": "media/robotic-car/driving-demo.mp4",
+        "poster": "media/robotic-car/driving-poster.jpg",
+        "title": "Driving test",
+        "caption": "The completed robotic car driving across a classroom floor and changing heading during a hardware demonstration."
       }
     ],
-    "mediaHeading": "Physical balancing setup",
-    "mediaIntro": "The video shows the inverted pendulum in operation, with the Arduino development environment visible behind the hardware.",
-    "mediaTabLabel": "Demo & hardware",
-    "resources": [
-      {
-        "label": "Arduino balancing sketch (.ino)",
-        "url": "https://github.com/ethanvoellmicke/ethanvoellmicke.github.io/blob/main/code/inverted-pendulum/InvertedPendulumBalancing/InvertedPendulumBalancing.ino"
-      }
-    ]
+    "overviewHeading": "From sensor input to vehicle motion",
+    "contributionHeading": "What I built",
+    "nextHeading": "Project takeaway",
+    "mediaHeading": "Hardware & driving demonstration",
+    "mediaIntro": "The build photo shows the chassis, control electronics and front ultrasonic sensor. The video records the completed car driving across the floor and changing heading. Select the photo to inspect the hardware."
   },
   {
     "id": "lightweight-bridge",
